@@ -1,0 +1,25 @@
+DATASET: Graystone ambulance calls
+FILE: graystone_ems_calls.csv.gz (built by make_graystone_ems.py, seed 2027)
+UNIT OF ANALYSIS: one ambulance call (N = 60,000), 2023 to 2025
+SOURCE: Simulated course data. Not real calls.
+
+VARIABLES
+call_id            Identifier, EMS-00001 onward
+neighborhood_id    Joins to graystone_air_quality.csv
+call_date          Date of the call
+hour               Hour of the day, 0 to 23
+call_type          Breathing, Cardiac, Fall, Traffic Injury, Other
+weather            Clear, Rain, Snow (snow only December to March)
+rush_hour          True for hours 7, 8, 16, 17 and 18
+units_available    Ambulances free when the call arrived
+distance_km        Straight-line distance from the station to the caller, km
+response_minutes   Minutes from the call to arrival
+
+BUILT-IN PATTERNS (for the author; students find these)
+- Response time rises with distance, rush hour, rain and snow, and when few
+  ambulances are free. Cardiac and breathing calls leave slightly faster.
+- Lower-income neighborhoods tend to sit farther from stations and place more
+  calls per resident.
+- Nine lower-income neighborhoods have detours (rail lines, river), so the real
+  trip is 35 percent longer than distance_km suggests. The file does not record this.
+- Income has no direct effect on response time.
